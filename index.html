@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>L I L - J A Y | Album</title>
+
+  <!-- Google Font for handwritten quote -->
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      background: linear-gradient(to bottom right,#0a0a0f,#1e3c72,#0a0a0f);
+      color:#fff;
+    }
+
+    /* Navbar */
+    nav{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 40px;position:sticky;top:0;
+      background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:1000;
+    }
+    .logo{font-size:1.5rem;font-weight:bold;letter-spacing:4px;}
+    .nav-links{display:flex;gap:25px;align-items:center;}
+    .nav-links a{color:#fff;text-decoration:none;font-weight:bold;position:relative;padding-bottom:4px;transition:.3s;}
+    .nav-links a::after{content:"";position:absolute;width:0;height:2px;bottom:0;left:0;background:#fff;transition:width .3s ease;}
+    .nav-links a:hover::after{width:100%;}
+
+
+    /* HERO */
+    .hero {
+  background: url("back.png") no-repeat center center/cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 45vh;   /* slim hero */
+  padding: 80px 8% 60px;  /* top and bottom space added */
+  color: white;
+  overflow: hidden;
+}
+    .hero::before{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(to right,
+        rgba(10,10,15,.85) 0%,
+        rgba(10,10,15,.55) 40%,
+        rgba(10,10,15,.15) 70%,
+        rgba(10,10,15,0) 100%);
+      z-index:0;
+    }
+
+    .hero-text{
+      position:relative;z-index:1;max-width:65%;
+      opacity:0;transform:translateY(40px);
+      transition:all .8s ease-in-out;
+    }
+    .hero-text.visible{opacity:1;transform:translateY(0);}
+    .hero-text.hidden{opacity:0;transform:translateY(40px);}
+    .hero-text span{
+      background:#111;
+      padding:6px 14px;
+      border-radius:4px;
+      font-size:14px;
+      display:inline-block;
+      margin-bottom:20px;
+    }
+    .hero h1{font-size:3rem;margin:0 0 12px 0;}
+    .hero .quote{
+      font-family:'Patrick Hand',cursive;
+      font-size:20px;
+      margin-top:15px;
+      color:#f0f0f0;
+    }
+
+    .music-player {
+  position: relative;
+  z-index: 2;
+  background: #131212;
+  padding: 20px;              /* more padding */
+  border-radius: 16px;        /* bigger rounding */
+  box-shadow: 0 10px 30px rgba(0,0,0,.6);
+  text-align: center;
+  width: 340px;               /* wider (was 280px) */
+  max-width: 90%;             /* keeps it responsive */
+}
+
+.music-player img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.player-controls {
+  display: flex;
+  gap: 15px;
+}
+
+.music-player button {
+  flex: 1;
+  padding: 10px 0;           /* bigger buttons */
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform .2s ease;
+}
+
+
+    /* Albums */
+    #albums{padding:60px 8% 40px;text-align:center;}
+    #albums h2{margin-bottom:25px;}
+    .album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;}
+    .album-card{background:#111;border-radius:12px;padding:15px;box-shadow:0 0 12px rgba(0,0,0,.6);}
+    .album-card img{width:100%;border-radius:8px;margin-bottom:12px;}
+    .player{margin-top:8px;background:#222;border-radius:6px;padding:8px;}
+
+    /* Countdown */
+    #countdown{text-align:center;padding:80px 8% 40px;}
+    #countdown h2{margin-bottom:20px;}
+    .countdown-container{display:flex;justify-content:center;gap:15px;}
+    .countdown-box{background:#111;padding:25px;border-radius:12px;min-width:90px;box-shadow:0 0 12px rgba(0,0,0,.6);}
+    .countdown-number{font-size:1.8rem;font-weight:bold;}
+    .countdown-label{font-size:.8rem;color:#aaa;margin-top:4px;}
+
+    /* Tours */
+    #tours{padding:40px 8%;text-align:center;}
+    #tours h2{margin-bottom:25px;}
+    .tour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;}
+    .tour-card{background:#111;border-radius:12px;padding:15px;box-shadow:0 0 12px rgba(0,0,0,.6);}
+    .tour-card img{width:100%;border-radius:8px;margin-bottom:12px;}
+    .tour-card p{font-size:.9rem;color:#ccc;}
+
+    footer{padding:15px;background:rgba(0,0,0,.6);text-align:center;}
+
+    /* Responsive stacking */
+    @media (max-width: 900px){
+      .hero{flex-direction:column;align-items:flex-start;gap:20px;padding:40px 6%;min-height:65vh;}
+      .hero-text{max-width:100%;}
+      .music-player{width:100%;max-width:320px;}
+      .hero h1{font-size:2.2rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">L I L - J A Y</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#albums">Albums</a>
+      <a href="#countdown">Tours</a>
+      <a href="https://joshuel.app.n8n.cloud/form/2300b447-53e7-4a28-aa13-50c81fcf08ef" 
+   target="_blank" 
+   class="register-btn">Register</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-text hidden">
+      <span>⚡ Quote of the day</span>
+      <h1>More than sound, it’s a legacy</h1>
+      <p class="quote">"I came to Inspire, not just Entertain"</p>
+    </div>
+
+    <div class="music-player">
+  <img src="Leave My Light album Cover.png" alt="Album Cover">
+
+  <!-- Real audio element -->
+  <audio id="main-audio" src="Leave my Light.mp3"></audio>
+
+  <div class="player-controls">
+    <button class="play-btn" onclick="togglePlay()">▶ Play</button>
+    <button class="download-btn" onclick="downloadSong()">⬇ Download</button>
+  </div>
+  </section>
+
+  <!-- Albums -->
+  <section id="albums">
+    <h2>🎵 A L B U M S</h2>
+    <div class="album-grid">
+      <div class="album-card">
+        <img src="ChatGPT Image Aug 8, 2025, 12_20_03 PM.png" alt="Album 1">
+        <div class="player">▶ Mini Player</div>
+      </div>
+      <div class="album-card">
+        <img src="leavee.png" alt="Album 2">
+        <div class="player">▶ Mini Player</div>
+      </div>
+      <div class="album-card">
+        <img src="leavee.png" alt="Album 3">
+        <div class="player">▶ Mini Player</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Countdown -->
+  <section id="countdown">
+    <h2>⏳ COUNTDOWN TO RELEASE</h2>
+    <div class="countdown-container">
+      <div class="countdown-box">
+        <div id="days" class="countdown-number">00</div>
+        <div class="countdown-label">DAYS</div>
+      </div>
+      <div class="countdown-box">
+        <div id="hours" class="countdown-number">00</div>
+        <div class="countdown-label">HOURS</div>
+      </div>
+      <div class="countdown-box">
+        <div id="minutes" class="countdown-number">00</div>
+        <div class="countdown-label">MINS</div>
+      </div>
+      <div class="countdown-box">
+        <div id="seconds" class="countdown-number">00</div>
+        <div class="countdown-label">SECS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tours -->
+  <section id="tours">
+    <div class="tour-grid">
+      <div class="tour-card">
+        <img src="tour-1.png" alt="Tour 1">
+        <h3>Emirates Stadium, London.</h3>
+          <p>An electrifying night with thousands of Arsenal fans in the heart of London.</p>
+      </div>
+      <div class="tour-card">
+        <img src="nyc.png" alt="Tour 2">
+        <h3>Time Square, New York.</h3>
+          <p>A magical evening in New York with an unforgettable performance.</p>
+      </div>
+      <div class="tour-card">
+        <img src="tour-3.png" alt="Tour 3">
+        <h3>Les Etoiles, Paris</h3>
+          <p>Our fans in Paris brought energy and love like never before.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 L I L - J A Y | Follow me on socials</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Hero text glide-in/out on view
+    document.addEventListener("DOMContentLoaded", () => {
+      const heroText = document.querySelector(".hero-text");
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            heroText.classList.add("visible");
+            heroText.classList.remove("hidden");
+          }else{
+            heroText.classList.remove("visible");
+            heroText.classList.add("hidden");
+          }
+        });
+      },{threshold:0.3});
+      observer.observe(heroText);
+    });
+
+  // Grab the audio element
+const audio = document.getElementById("main-audio");
+let isPlaying = false;
+
+// Toggle play/pause
+function togglePlay() {
+  const btn = document.querySelector(".play-btn");
+  if (isPlaying) {
+    audio.pause();
+    btn.textContent = "▶ Play";
+    isPlaying = false;
+  } else {
+    audio.play();
+    btn.textContent = "⏸ Pause";
+    isPlaying = true;
+  }
+}
+
+// Download function
+function downloadSong() {
+  const a = document.createElement("a");
+  a.href = "Leave my Light.mp3";  // same file as the player
+  a.download = "LilJay_LeaveMyLight.mp3"; 
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+    // Countdown
+    const targetDate=new Date("Sep 30, 2025 00:00:00").getTime();
+    const timer=setInterval(function(){
+      const now=new Date().getTime();
+      const dist=targetDate-now;
+      if(dist<0){
+        document.getElementById("countdown").innerHTML="<h2>🚀 OUT NOW!</h2>";
+        clearInterval(timer);
+      }else{
+        document.getElementById("days").innerText=Math.floor(dist/(1000*60*60*24));
+        document.getElementById("hours").innerText=Math.floor((dist%(1000*60*60*24))/(1000*60*60));
+        document.getElementById("minutes").innerText=Math.floor((dist%(1000*60*60))/(1000*60));
+        document.getElementById("seconds").innerText=Math.floor((dist%(1000*60))/1000);
+      }
+    },1000);
+  </script>
+
+</body>
+</html>
